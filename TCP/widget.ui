@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Widget</class>
+ <widget class="QWidget" name="Widget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>650</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>甲骨文识别</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    QWidget#Widget { background: #fdf6e3; }
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing">
+    <number>8</number>
+   </property>
+   <property name="leftMargin">
+    <number>12</number>
+   </property>
+   <property name="topMargin">
+    <number>10</number>
+   </property>
+   <property name="rightMargin">
+    <number>12</number>
+   </property>
+   <property name="bottomMargin">
+    <number>10</number>
+   </property>
+
+   <!-- ===== 顶部控制栏 ===== -->
+   <item>
+    <layout class="QHBoxLayout" name="topBar">
+     <item>
+      <widget class="QLabel" name="labelTitle">
+       <property name="text">
+        <string>🔍 甲骨文识别</string>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">font-size: 16pt; font-weight: bold; color: #8B4513; font-family: KaiTi, STKaiti, serif;</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="titleSpacer">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QLabel" name="labelPort">
+       <property name="text"><string>端口</string></property>
+       <property name="styleSheet"><string notr="true">font-size: 10pt; color: #6b5b4f;</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QSpinBox" name="spinPort">
+       <property name="minimum"><number>1</number></property>
+       <property name="maximum"><number>65535</number></property>
+       <property name="value"><number>8888</number></property>
+       <property name="fixedWidth"><number>80</number></property>
+       <property name="styleSheet"><string notr="true">font-size: 10pt;</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnStartStop">
+       <property name="text"><string>启动服务</string></property>
+       <property name="fixedWidth"><number>90</number></property>
+       <property name="styleSheet">
+        <string notr="true">
+         QPushButton {
+           background: #8B4513; color: white; border-radius: 6px;
+           padding: 6px 12px; font-size: 10pt; font-weight: bold;
+         }
+         QPushButton:hover { background: #a0522d; }
+         QPushButton:disabled { background: #ccc; color: #888; }
+        </string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnClear">
+       <property name="text"><string>清空</string></property>
+       <property name="fixedWidth"><number>60</number></property>
+       <property name="styleSheet">
+        <string notr="true">
+         QPushButton {
+           background: transparent; color: #8B4513; border: 1px solid #c4a97d;
+           border-radius: 6px; padding: 6px 10px; font-size: 10pt;
+         }
+         QPushButton:hover { background: rgba(139,69,19,0.08); }
+        </string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="labelStatus">
+       <property name="text"><string>● 未启动</string></property>
+       <property name="styleSheet"><string notr="true">color: #999; font-weight: bold; font-size: 10pt;</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+
+   <!-- 分割线 -->
+   <item>
+    <widget class="Line" name="line">
+     <property name="orientation"><enum>Qt::Horizontal</enum></property>
+     <property name="styleSheet"><string notr="true">color: #e0d0b8;</string></property>
+    </widget>
+   </item>
+
+   <!-- ===== 云配置栏 ===== -->
+   <item>
+    <layout class="QHBoxLayout" name="cloudBar">
+     <item>
+      <widget class="QCheckBox" name="checkCloudUpload">
+       <property name="text"><string>☁ 上传阿里云</string></property>
+       <property name="checked"><bool>true</bool></property>
+       <property name="styleSheet">
+        <string notr="true">
+         QCheckBox { font-size: 9pt; color: #8B4513; font-weight: bold; }
+        </string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="labelCloudUrl">
+       <property name="text"><string>API</string></property>
+       <property name="styleSheet"><string notr="true">font-size: 9pt; color: #6b5b4f;</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="editCloudUrl">
+       <property name="text"><string>http://localhost:5000/api/detections</string></property>
+       <property name="placeholderText"><string>阿里云 API 地址</string></property>
+       <property name="styleSheet">
+        <string notr="true">
+         QLineEdit {
+           border: 1.5px solid #e0d0b8; border-radius: 4px;
+           padding: 4px 8px; font-size: 9pt; background: #fef9ef;
+         }
+         QLineEdit:focus { border-color: #8B4513; }
+        </string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="labelDeviceId">
+       <property name="text"><string>设备</string></property>
+       <property name="styleSheet"><string notr="true">font-size: 9pt; color: #6b5b4f;</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="editDeviceId">
+       <property name="text"><string>2k1000-lab-01</string></property>
+       <property name="placeholderText"><string>设备标识</string></property>
+       <property name="fixedWidth"><number>110</number></property>
+       <property name="styleSheet">
+        <string notr="true">
+         QLineEdit {
+           border: 1.5px solid #e0d0b8; border-radius: 4px;
+           padding: 4px 8px; font-size: 9pt; background: #fef9ef;
+         }
+         QLineEdit:focus { border-color: #8B4513; }
+        </string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+
+   <!-- ===== OSS 配置栏 (阿里云 OSS 直传) ===== -->
+   <item>
+    <layout class="QHBoxLayout" name="ossBar">
+     <item>
+      <widget class="QCheckBox" name="checkOssUpload">
+       <property name="text"><string>📦 OSS直传</string></property>
+       <property name="checked"><bool>true</bool></property>
+       <property name="styleSheet">
+        <string notr="true">
+         QCheckBox { font-size: 9pt; color: #8B4513; font-weight: bold; }
+        </string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="labelOssEp">
+       <property name="text"><string>Endpoint</string></property>
+       <property name="styleSheet"><string notr="true">font-size: 8pt; color: #6b5b4f;</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="editOssEndpoint">
+       <property name="text"><string>oss-cn-beijing.aliyuncs.com</string></property>
+       <property name="placeholderText"><string>OSS Endpoint</string></property>
+       <property name="styleSheet">
+        <string notr="true">
+         QLineEdit {
+           border: 1.5px solid #e0d0b8; border-radius: 4px;
+           padding: 4px 6px; font-size: 8pt; background: #fef9ef;
+         }
+         QLineEdit:focus { border-color: #8B4513; }
+        </string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="labelOssBkt">
+       <property name="text"><string>Bucket</string></property>
+       <property name="styleSheet"><string notr="true">font-size: 8pt; color: #6b5b4f;</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="editOssBucket">
+       <property name="text"><string>pingpingwuqi</string></property>
+       <property name="placeholderText"><string>bucket名称</string></property>
+       <property name="styleSheet">
+        <string notr="true">
+         QLineEdit {
+           border: 1.5px solid #e0d0b8; border-radius: 4px;
+           padding: 4px 6px; font-size: 8pt; background: #fef9ef;
+         }
+         QLineEdit:focus { border-color: #8B4513; }
+        </string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="labelOssAK">
+       <property name="text"><string>AK</string></property>
+       <property name="styleSheet"><string notr="true">font-size: 8pt; color: #6b5b4f;</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="editOssAK">
+       <property name="text"><string></string></property>
+       <property name="placeholderText"><string>AccessKey ID</string></property>
+       <property name="styleSheet">
+        <string notr="true">
+         QLineEdit {
+           border: 1.5px solid #e0d0b8; border-radius: 4px;
+           padding: 4px 6px; font-size: 8pt; background: #fef9ef;
+         }
+         QLineEdit:focus { border-color: #8B4513; }
+        </string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="labelOssSK">
+       <property name="text"><string>SK</string></property>
+       <property name="styleSheet"><string notr="true">font-size: 8pt; color: #6b5b4f;</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="editOssSK">
+       <property name="text"><string></string></property>
+       <property name="placeholderText"><string>AccessKey Secret</string></property>
+       <property name="echoMode"><enum>Password</enum></property>
+       <property name="styleSheet">
+        <string notr="true">
+         QLineEdit {
+           border: 1.5px solid #e0d0b8; border-radius: 4px;
+           padding: 4px 6px; font-size: 8pt; background: #fef9ef;
+         }
+         QLineEdit:focus { border-color: #8B4513; }
+        </string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+
+   <!-- ===== 甲骨文检测结果区（主区域） ===== -->
+   <item>
+    <widget class="QTextBrowser" name="textJiaguwen">
+     <property name="readOnly"><bool>true</bool></property>
+     <property name="openExternalLinks"><bool>true</bool></property>
+     <property name="font">
+      <font><family>Microsoft YaHei</family><pointsize>11</pointsize></font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">
+       QTextBrowser {
+         background: #fef9ef; border: 2px solid #e0d0b8;
+         border-radius: 10px; padding: 12px;
+       }
+      </string>
+     </property>
+     <property name="html">
+      <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;meta charset=&quot;utf-8&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'Microsoft YaHei'; font-size:11pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;div style=&quot;text-align:center; padding: 4rem 2rem;&quot;&gt;
+&lt;div style=&quot;font-size:4rem; margin-bottom:1rem;&quot;&gt;🏺&lt;/div&gt;
+&lt;p style=&quot;font-size:1.2rem; color:#8B4513; font-family:KaiTi,STKaiti,serif;&quot;&gt;等待检测数据…&lt;/p&gt;
+&lt;p style=&quot;font-size:0.85rem; color:#999; margin-top:0.8rem;&quot;&gt;请先启动服务，等待龙芯2K1000连接并发送检测结果&lt;/p&gt;
+&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</string>
+     </property>
+    </widget>
+   </item>
+
+   <!-- ===== 底部消息发送栏 ===== -->
+   <item>
+    <layout class="QHBoxLayout" name="bottomBar">
+     <item>
+      <widget class="QLineEdit" name="editMessage">
+       <property name="placeholderText"><string>输入要发送的消息，按回车发送…</string></property>
+       <property name="styleSheet">
+        <string notr="true">
+         QLineEdit {
+           border: 1.5px solid #e0d0b8; border-radius: 6px;
+           padding: 8px 12px; font-size: 10pt; background: #fef9ef;
+         }
+         QLineEdit:focus { border-color: #8B4513; }
+        </string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnSend">
+       <property name="text"><string>发送</string></property>
+       <property name="fixedWidth"><number>70</number></property>
+       <property name="styleSheet">
+        <string notr="true">
+         QPushButton {
+           background: #8B4513; color: white; border-radius: 6px;
+           padding: 8px 14px; font-size: 10pt; font-weight: bold;
+         }
+         QPushButton:hover { background: #a0522d; }
+         QPushButton:disabled { background: #ccc; color: #888; }
+        </string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
